@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Christmas Holidays</title>
+  <!-- Google Font: Nunito (friendly, easy-to-read rounded sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       THEME VARIABLES: Catholic Christmas Palette (Light & Dark Modes)
+       ===================================================================== */
+    :root {
+      --font-main: 'Nunito', 'Segoe UI', Arial, sans-serif;
+      --bg-page: #fdfaf5;
+      --bg-card: #ffffff;
+      --bg-soft: #f3efe6;
+      --text-main: #1f2937;
+      --text-muted: #526071;
+      --border-soft: #e2dccb;
+      --primary: #14532d;       /* Rich deep Christmas green */
+      --primary-hover: #166534;
+      --crimson: #9f1239;       /* Warm crimson */
+      --crimson-hover: #be123c;
+      --gold: #b45309;          /* Soft warm gold/amber */
+      --gold-bg: #fef3c7;
+      --gold-bright: #f59e0b;
+      --shiny-blue: #00a8ff;
+      --shiny-glow: 0 0 0 3px rgba(0, 168, 255, 0.25), 0 0 12px rgba(0, 168, 255, 0.45);
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+      --shadow: 0 10px 30px rgba(20, 83, 45, 0.08);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1220;       /* Deep midnight navy */
+      --bg-card: #131c2e;       /* Rich charcoal navy */
+      --bg-soft: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-soft: #334155;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --crimson: #fb7185;
+      --crimson-hover: #f43f5e;
+      --gold: #fbbf24;
+      --gold-bg: #3b2f0b;
+      --gold-bright: #fcd34d;
+      --correct-bg: #052e16;
+      --correct-border: #22c55e;
+      --correct-text: #bbf7d0;
+      --wrong-bg: #450a0a;
+      --wrong-border: #f87171;
+      --wrong-text: #fecaca;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font-main);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle festive background pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.06) 0, transparent 25%),
+        radial-gradient(circle at 88% 12%, rgba(159, 18, 57, 0.05) 0, transparent 28%),
+        radial-gradient(circle at 50% 88%, rgba(20, 83, 45, 0.06) 0, transparent 30%);
+      z-index: 0;
+    }
+
+    /* =====================================================================
+       HEADER & STICKY PROGRESS BAR
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-card);
+      border-bottom: 3px solid var(--gold-bright);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 1.75rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #16a34a, #f59e0b, #be123c);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Section Jump Pills */
+    .nav-pills {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 18px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .pill-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover { transform: translateY(-1px); border-color: var(--gold-bright); }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .pill-btn.active { color: #052e16; }
+    .pill-btn.done {
+      border-color: var(--correct-border);
+      box-shadow: inset 0 0 0 1px var(--correct-border);
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER & CARDS
+       ===================================================================== */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
+    }
+
+    .section-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .section-card.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border-soft);
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    .instructions-box {
+      background: var(--bg-soft);
+      border-left: 5px solid var(--gold-bright);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .sample-box {
+      background: var(--gold-bg);
+      border: 2px dashed var(--gold-bright);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* =====================================================================
+       SHINY BLUE BORDER INPUTS (Required by prompt)
+       ===================================================================== */
+    .shiny-input, .shiny-select, .shiny-textarea, .drop-zone-shiny {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 2px solid var(--shiny-blue) !important;
+      border-radius: 12px;
+      padding: 11px 14px;
+      box-shadow: 0 0 8px rgba(0, 168, 255, 0.35), inset 0 0 6px rgba(0, 168, 255, 0.08);
+      transition: box-shadow 0.25s ease, transform 0.15s ease;
+      animation: blueGlow 2.8s ease-in-out infinite;
+    }
+
+    .shiny-input:focus, .shiny-select:focus, .shiny-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(0, 168, 255, 0.3), 0 0 18px rgba(0, 168, 255, 0.65);
+    }
+
+    .shiny-input:disabled, .shiny-select:disabled, .shiny-textarea:disabled {
+      opacity: 0.85;
+      cursor: not-allowed;
+      animation: none;
+    }
+
+    @keyframes blueGlow {
+      0%, 100% { box-shadow: 0 0 6px rgba(0, 168, 255, 0.30), inset 0 0 4px rgba(0, 168, 255, 0.06); }
+      50%      { box-shadow: 0 0 14px rgba(0, 168, 255, 0.58), inset 0 0 8px rgba(0, 168, 255, 0.14); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.14); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    [data-theme="dark"] .btn-primary { color: #052e16; }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+    .btn-gold { background: var(--gold-bright); color: #1f2937; }
+    .btn-soft { background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border-soft); }
+    .btn-check { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* Navigation Footer inside each section */
+    .section-nav {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Feedback Badges */
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+    .fb-ok { background: var(--correct-bg); border: 2px solid var(--correct-border); color: var(--correct-text); }
+    .fb-warn { background: var(--gold-bg); border: 2px solid var(--gold-bright); color: var(--text-main); }
+    .fb-bad { background: var(--wrong-bg); border: 2px solid var(--wrong-border); color: var(--wrong-text); }
+
+    .item-status {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .status-ok { color: var(--correct-border); }
+    .status-bad { color: var(--wrong-border); }
+
+    /* Responsive Media */
+    .media-frame {
+      width: 100%;
+      background: var(--bg-soft);
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      padding: 8px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .media-frame img, .media-frame video {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    /* Activity 2: Image2 uses 100% of available space with no height cap or side padding */
+    .media-frame.full-bleed-image {
+      padding: 0;
+      overflow: hidden;
+    }
+    .media-frame.full-bleed-image img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      display: block;
+      border-radius: 12px;
+    }
+    .media-fallback {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Form Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .section-card { padding: 16px; }
+      .section-title { font-size: 1.3rem; }
+    }
+
+    .field-group { margin-bottom: 16px; }
+    .field-label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    /* Activity 3 Conversation */
+    .dialogue-row {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 720px) { .dialogue-row { grid-template-columns: 1fr; } }
+
+    .speaker-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+    }
+    .speaker-tag.b-tag { color: var(--primary); }
+    .line-a { font-weight: 800; font-size: 1rem; margin-top: 2px; }
+
+    /* Activity 4 Audio List */
+    .audio-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .audio-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .audio-controls-row audio { flex: 1 1 240px; height: 38px; }
+
+    /* =====================================================================
+       ACTIVITY 5: 32-PIECE JIGSAW PUZZLE (8 cols x 4 rows)
+       ===================================================================== */
+    .puzzle-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: var(--bg-soft);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+    .timer-badge {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--crimson);
+      background: var(--bg-card);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border-soft);
+    }
+    .puzzle-layout {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .puzzle-layout { grid-template-columns: 1fr; } }
+
+    .puzzle-board {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--border-soft);
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .puzzle-slot {
+      background: rgba(255,255,255,0.65);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    [data-theme="dark"] .puzzle-slot { background: rgba(15,23,42,0.7); }
+    .puzzle-slot.drag-over { outline: 3px solid var(--shiny-blue); z-index: 2; }
+    .puzzle-slot.correct-slot { outline: 2px solid var(--correct-border); z-index: 2; }
+    .puzzle-slot.wrong-slot { outline: 2px solid var(--wrong-border); z-index: 2; }
+
+    .puzzle-tray {
+      margin-top: 14px;
+      min-height: 110px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+      gap: 6px;
+      padding: 12px;
+      background: var(--bg-soft);
+      border: 2px dashed var(--gold-bright);
+      border-radius: 12px;
+    }
+    .puzzle-piece {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      cursor: grab;
+      touch-action: none;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(0,0,0,0.2);
+      transition: transform 0.12s ease;
+    }
+    .puzzle-piece:active { cursor: grabbing; transform: scale(1.06); }
+    .puzzle-slot .puzzle-piece { border-radius: 0; border: none; height: 100%; aspect-ratio: auto; }
+    .puzzle-piece.selected { outline: 3px solid var(--shiny-blue); transform: scale(1.05); }
+
+    .target-card {
+      background: var(--bg-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .target-card img {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* =====================================================================
+       ACTIVITY 6: READING STORY & MCQ
+       ===================================================================== */
+    .story-block {
+      background: var(--bg-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .mcq-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .mcq-q { font-weight: 900; margin-bottom: 10px; }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+    .mcq-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .mcq-option:hover { border-color: var(--shiny-blue); }
+    .mcq-option input { accent-color: var(--primary); transform: scale(1.15); }
+
+    /* =====================================================================
+       ACTIVITY 7: SENTENCE SCRAMBLE
+       ===================================================================== */
+    .scramble-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .scramble-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .drop-zone-shiny {
+      min-height: 54px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 40px;
+      align-items: center;
+    }
+    .word-tile {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--gold-bright);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .word-tile:hover { transform: translateY(-2px); background: var(--gold-bg); }
+    .drop-zone-shiny .word-tile { border-color: var(--primary); }
+
+    /* =====================================================================
+       ACTIVITY 8: PROTECTED MULTILAYER DIGITAL COLORING BOOK
+       ===================================================================== */
+    .coloring-shell {
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+    .coloring-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #14532d, #9f1239);
+      color: #fff;
+    }
+    .coloring-topbar-title { font-weight: 900; font-size: 1rem; }
+    .coloring-topbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cb-btn {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cb-btn:hover { background: rgba(255,255,255,0.32); }
+    .cb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .cb-btn:disabled:hover { background: rgba(255,255,255,0.18); }
+
+    /* CSS fallback fullscreen for browsers/iframes blocking Fullscreen API */
+    .coloring-shell.is-css-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+    .coloring-shell.is-css-fullscreen .coloring-body {
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 720px) {
+      .coloring-body { grid-template-columns: 1fr; }
+      .coloring-leftbar { flex-direction: row !important; flex-wrap: wrap; justify-content: center; }
+    }
+    .coloring-leftbar {
+      padding: 10px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tool-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 2px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .tool-btn.active {
+      border-color: var(--shiny-blue);
+      background: var(--gold-bg);
+      box-shadow: 0 0 8px rgba(0,168,255,0.35);
+    }
+    .size-row { display: flex; gap: 4px; justify-content: center; }
+    .size-btn {
+      flex: 1;
+      padding: 5px 4px;
+      border-radius: 8px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .size-btn.active { border-color: var(--shiny-blue); background: var(--gold-bg); }
+
+    .coloring-stage-wrap {
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #e5e7eb;
+    }
+    [data-theme="dark"] .coloring-stage-wrap { background: #0f172a; }
+
+    .canvas-stack {
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.18);
+      border-radius: 8px;
+      overflow: hidden;
+      transform-origin: center center;
+      transition: transform 0.18s ease;
+      touch-action: none;
+    }
+    .canvas-stack canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #colorLayer { z-index: 1; cursor: crosshair; }
+    #outlineLayer { z-index: 2; mix-blend-mode: multiply; pointer-events: none; }
+    #previewLayer { z-index: 3; pointer-events: none; }
+
+    .coloring-bottombar {
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .color-swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #94a3b8;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .color-swatch:hover { transform: scale(1.12); }
+    .color-swatch.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 3px var(--shiny-blue), 0 0 12px rgba(0,168,255,0.6);
+    }
+    .current-color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .current-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.3);
+    }
+    .coloring-cheer {
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       RESULTS DASHBOARD
+       ===================================================================== */
+    .results-hero {
+      background: linear-gradient(135deg, #14532d, #9f1239);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .results-score-big {
+      font-size: 3.1rem;
+      font-weight: 900;
+      color: #fde047;
+      line-height: 1.1;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 780px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .chart-card canvas { max-width: 100%; height: auto; display: block; margin: 8px auto 0; }
+
+    .h-bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 56px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .h-bar-track {
+      height: 14px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+    .h-bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+    .rec-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) { .rec-list { grid-template-columns: 1fr; } }
+    .rec-card {
+      background: var(--bg-soft);
+      border-left: 5px solid var(--gold-bright);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Custom Modal (Replaces alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    .modal-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       PRINT STYLES: Cleanly starts at top of page 1
+       ===================================================================== */
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #fff !important; color: #000 !important; }
+      body::before, .top-header, .section-nav, .no-print, .modal-backdrop { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .section-card { display: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+      #section-results { display: block !important; }
+      .results-hero { background: #14532d !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .chart-card, .rec-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER & STICKY PROGRESS BAR ===================== -->
+  <header class="top-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎄</div>
+        <div>
+          <h1>Mr. Rocha’s English Class: Christmas Holidays</h1>
+          <p>✝️ Catholic Christmas Interactive Worksheet</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-soft btn-sm" id="themeToggleBtn" type="button" aria-label="Toggle dark and light mode">
+          🌙 Dark Mode
+        </button>
+        <button class="btn btn-crimson btn-sm" type="button" onclick="openResults(true)">
+          📊 Submit &amp; Results
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressSectionLabel">Introduction</span>
+        <span id="progressPctLabel">Progress: 0% (0 / 8 checked)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBarFill" style="width: 10%;"></div>
+      </div>
+    </div>
+
+    <nav class="nav-pills" id="navPills" aria-label="Worksheet Sections"></nav>
+  </header>
+
+  <main>
+    <!-- ===================== SECTION 0: INTRODUCTION ===================== -->
+    <section class="section-card active" id="section-0">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">✝️ Welcome</span>
+          <h2 class="section-title">Mr. Rocha’s English Class: Christmas Holidays</h2>
+        </div>
+      </div>
+
+      <!-- Image1 ONLY shown in Introduction -->
+      <div class="media-frame">
+        <img src="Image1.jpg" alt="Catholic Christmas celebration"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="media-fallback" style="display:none;">
+          <svg viewBox="0 0 640 240" width="100%" style="max-height:240px; border-radius:10px;">
+            <defs>
+              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f2942"/>
+                <stop offset="100%" stop-color="#1e4e79"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="240" fill="url(#sky1)"/>
+            <circle cx="320" cy="54" r="16" fill="#fde047"/>
+            <path d="M320 18 L325 46 L354 54 L325 62 L320 90 L315 62 L286 54 L315 46 Z" fill="#fef08a"/>
+            <path d="M210 210 L320 118 L430 210 Z" fill="#7c2d12"/>
+            <rect x="235" y="160" width="170" height="60" fill="#9a3412"/>
+            <circle cx="320" cy="196" r="14" fill="#fde68a"/>
+            <rect x="296" y="196" width="48" height="20" rx="6" fill="#d97706"/>
+            <text x="320" y="232" text-anchor="middle" fill="#fef9c3" font-family="Nunito,Arial" font-size="16" font-weight="800">Joy to the World! Merry Christmas!</text>
+          </svg>
+          <div style="margin-top:6px;">Place <strong>Image1.jpg</strong> in the same folder as this HTML file.</div>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Welcome to our Christmas English worksheet! Please type your <strong>Name</strong> and select the <strong>Date</strong> from the dropdown calendar below. Then click <strong>Next</strong> to begin Activity 1.
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label" for="studentName">Student Name:</label>
+          <input id="studentName" type="text" class="shiny-input" placeholder="Type your full name here..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="studentDate">Date (Dropdown Calendar):</label>
+          <input id="studentDate" type="date" class="shiny-input" />
+        </div>
+      </div>
+
+      <div class="section-nav">
+        <div></div>
+        <div class="nav-group">
+          <button class="btn btn-primary" type="button" onclick="goToSection(1)">Next: Activity 1 ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 1: WATCH AND WRITE ===================== -->
+    <section class="section-card" id="section-1">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">🎬 Activity 1 of 8</span>
+          <h2 class="section-title">Watch and Write</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Watch the video. Tell Mr. Rocha about the video. Write 3 sentences.
+      </div>
+
+      <div class="media-frame">
+        <video id="video1" controls style="width:100%; max-height:480px; object-fit:contain;">
+          <source src="Video1.mp4" type="video/mp4" />
+          Your browser does not support the HTML5 video tag.
+        </video>
+        <div id="video1Fallback" class="media-fallback" style="display:none;">
+          🎬 Video file <strong>Video1.mp4</strong> was not found in this folder during preview. When you place <code>Video1.mp4</code> next to this HTML file, it will play right here!
+        </div>
+      </div>
+
+      <div class="sample-box">
+        💡 <strong>Pre-A1 Sample sentence:</strong> <em>"The family prays at Christmas."</em>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="a1s1">Sentence 1:</label>
+        <input id="a1s1" type="text" class="shiny-input" placeholder="Write your first sentence..." />
+        <div class="item-status" id="a1s1-status"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="a1s2">Sentence 2:</label>
+        <input id="a1s2" type="text" class="shiny-input" placeholder="Write your second sentence..." />
+        <div class="item-status" id="a1s2-status"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="a1s3">Sentence 3:</label>
+        <input id="a1s3" type="text" class="shiny-input" placeholder="Write your third sentence..." />
+        <div class="item-status" id="a1s3-status"></div>
+      </div>
+
+      <button class="btn btn-check" id="checkBtn1" type="button" onclick="checkActivity1()">✔ Check Answers</button>
+      <div class="feedback-banner" id="fb1"></div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(0)">⬅ Previous</button>
+        <button class="btn btn-primary" type="button" onclick="goToSection(2)">Next: Activity 2 ➜</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 2: DESCRIBE THE IMAGE ===================== -->
+    <section class="section-card" id="section-2">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">🖼️ Activity 2 of 8</span>
+          <h2 class="section-title">Read the Story &amp; Write</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Read the story. Tell Mr. Rocha what it is about. Write three sentences about the image.
+      </div>
+
+      <div class="media-frame full-bleed-image">
+        <img src="Image2.jpg" alt="Christmas story image"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="media-fallback" style="display:none;">
+          🖼️ Place <strong>Image2.jpg</strong> in the same folder as this HTML file to display the story illustration.
+        </div>
+      </div>
+
+      <div class="sample-box">
+        💡 <strong>Pre-A1 Sample sentence:</strong> <em>"I see baby Jesus in the manger."</em>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="a2s1">Sentence 1:</label>
+        <input id="a2s1" type="text" class="shiny-input" placeholder="Write your first sentence..." />
+        <div class="item-status" id="a2s1-status"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="a2s2">Sentence 2:</label>
+        <input id="a2s2" type="text" class="shiny-input" placeholder="Write your second sentence..." />
+        <div class="item-status" id="a2s2-status"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="a2s3">Sentence 3:</label>
+        <input id="a2s3" type="text" class="shiny-input" placeholder="Write your third sentence..." />
+        <div class="item-status" id="a2s3-status"></div>
+      </div>
+
+      <button class="btn btn-check" id="checkBtn2" type="button" onclick="checkActivity2()">✔ Check Answers</button>
+      <div class="feedback-banner" id="fb2"></div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(1)">⬅ Previous</button>
+        <button class="btn btn-primary" type="button" onclick="goToSection(3)">Next: Activity 3 ➜</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 3: CONVERSATION MATCHING ===================== -->
+    <section class="section-card" id="section-3">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">💬 Activity 3 of 8</span>
+          <h2 class="section-title">Brothers’ Christmas Conversation</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Two brothers — one is <strong>7 years old</strong> (Person A) and the other is <strong>11 years old</strong> (Person B) — are talking about Christmas. Read Person A and choose the best answer for Person B from each dropdown. Used answers will be crossed out in the other dropdowns!
+      </div>
+
+      <div class="media-frame">
+        <img src="Image7.jpg" alt="Two brothers talking about Christmas"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="media-fallback" style="display:none;">
+          🖼️ Place <strong>Image7.jpg</strong> in the same folder as this HTML file.
+        </div>
+      </div>
+
+      <div id="conversationContainer"></div>
+
+      <button class="btn btn-check" id="checkBtn3" type="button" onclick="checkActivity3()">✔ Check Answers</button>
+      <div class="feedback-banner" id="fb3"></div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(2)">⬅ Previous</button>
+        <button class="btn btn-primary" type="button" onclick="goToSection(4)">Next: Activity 4 ➜</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 4: LISTEN AND WRITE ===================== -->
+    <section class="section-card" id="section-4">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">🎧 Activity 4 of 8</span>
+          <h2 class="section-title">Listen and Write</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Listen to each audio clip and write the exact sentence you hear. If an MP3 file is not found during preview, click <strong>🔊 Read Aloud</strong>!
+      </div>
+
+      <div class="media-frame">
+        <img src="Image3.jpg" alt="Christmas activities illustration"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="media-fallback" style="display:none;">
+          🖼️ Place <strong>Image3.jpg</strong> in the same folder as this HTML file.
+        </div>
+      </div>
+
+      <div id="audioItemsContainer"></div>
+
+      <button class="btn btn-check" id="checkBtn4" type="button" onclick="checkActivity4()">✔ Check Answers</button>
+      <div class="feedback-banner" id="fb4"></div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(3)">⬅ Previous</button>
+        <button class="btn btn-primary" type="button" onclick="goToSection(5)">Next: Activity 5 ➜</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 5: 32-PIECE JIGSAW PUZZLE ===================== -->
+    <section class="section-card" id="section-5">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">🧩 Activity 5 of 8</span>
+          <h2 class="section-title">Christmas Jigsaw Puzzle (32 Pieces)</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Drag and drop (or tap a piece, then tap a square!) to rebuild the Christmas image on the 8×4 board. Pieces are shuffled and not numbered.
+      </div>
+
+      <div class="puzzle-topbar">
+        <span class="timer-badge" id="puzzleTimer">⏱ 00:00</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" id="puzzleResetBtn" type="button" onclick="resetPuzzle()">🔄 Do Again</button>
+          <button class="btn btn-check btn-sm" id="checkBtn5" type="button" onclick="checkActivity5()">✔ Check Answers</button>
+        </div>
+      </div>
+
+      <div class="puzzle-layout">
+        <div>
+          <div class="puzzle-board" id="puzzleBoard" aria-label="Puzzle board"></div>
+          <div class="puzzle-tray" id="puzzleTray" aria-label="Shuffled puzzle pieces"></div>
+        </div>
+        <div class="target-card">
+          <div style="font-weight:900; margin-bottom:6px; font-size:0.88rem;">🎯 Target Image</div>
+          <img id="puzzleTargetImg" alt="Target Christmas Puzzle Image" />
+        </div>
+      </div>
+
+      <div class="feedback-banner" id="fb5"></div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(4)">⬅ Previous</button>
+        <button class="btn btn-primary" type="button" onclick="goToSection(6)">Next: Activity 6 ➜</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 6: LISTEN AND READ ===================== -->
+    <section class="section-card" id="section-6">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">📖 Activity 6 of 8</span>
+          <h2 class="section-title">Listen and Read — "My Christmas"</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Listen and read the story. Then select the correct answer for each question.
+      </div>
+
+      <div class="audio-controls-row" style="margin-bottom:16px;">
+        <audio controls src="Audio9.mp3"></audio>
+        <button class="btn btn-gold btn-sm" type="button" onclick="speakText(storyFullText)">🔊 Read Story Aloud</button>
+      </div>
+
+      <div class="media-frame">
+        <img src="Image8.jpg" alt="Tom decorating Christmas tree"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="media-fallback" style="display:none;">
+          🖼️ Place <strong>Image8.jpg</strong> in the same folder as this HTML file.
+        </div>
+      </div>
+
+      <div class="story-block">
+        <h3 style="color:var(--crimson); margin-bottom:8px;">My Christmas</h3>
+        <p>My name is Tom. I am seven years old. I love Christmas!</p>
+        <p>At Christmas, I help my mom. We put up our Christmas tree. I put a star on the tree.</p>
+        <p>I sing Christmas songs. I make Christmas cards. I give gifts to my family.</p>
+        <p>My family is Catholic. We love Jesus. We pray together. We go to church on Christmas. I see baby Jesus in the manger.</p>
+      </div>
+
+      <div class="media-frame">
+        <img src="Image5.jpg" alt="Tom playing with his brother at Christmas"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="media-fallback" style="display:none;">
+          🖼️ Place <strong>Image5.jpg</strong> in the same folder as this HTML file.
+        </div>
+      </div>
+
+      <div class="story-block">
+        <p>At home, I play with my brother. We eat Christmas cookies. We drink hot chocolate.</p>
+        <p>I read a Christmas book. I watch a Christmas movie. I help my dad.</p>
+        <p>At night, I hug my mom and dad. I say, "Merry Christmas!"</p>
+        <p>I am happy. I love my family. I love Christmas!</p>
+      </div>
+
+      <div id="mcqContainer"></div>
+
+      <button class="btn btn-check" id="checkBtn6" type="button" onclick="checkActivity6()">✔ Check Answers</button>
+      <div class="feedback-banner" id="fb6"></div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(5)">⬅ Previous</button>
+        <button class="btn btn-primary" type="button" onclick="goToSection(7)">Next: Activity 7 ➜</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 7: SENTENCE SCRAMBLE ===================== -->
+    <section class="section-card" id="section-7">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">🔤 Activity 7 of 8</span>
+          <h2 class="section-title">Sentence Scramble (A1 Christmas)</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Click or drag the shuffled words into the shiny blue box to make a complete Christmas sentence. Click <strong>🔊 Listen</strong> to hear the sentence read aloud!
+      </div>
+
+      <div id="scrambleContainer"></div>
+
+      <button class="btn btn-check" id="checkBtn7" type="button" onclick="checkActivity7()">✔ Check Answers</button>
+      <div class="feedback-banner" id="fb7"></div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(6)">⬅ Previous</button>
+        <button class="btn btn-primary" type="button" onclick="goToSection(8)">Next: Activity 8 ➜</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY 8: DIGITAL COLORING BOOK ===================== -->
+    <section class="section-card" id="section-8">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">🎨 Activity 8 of 8</span>
+          <h2 class="section-title">Catholic Christmas Coloring Book</h2>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        Color the picture using the 10 colors, Pencil, Brush, Fill Bucket, or Eraser. The black outlines are <strong>permanently protected</strong> so you can never erase or paint over them!
+      </div>
+
+      <div class="coloring-shell" id="coloringShell">
+        <!-- Top Toolbar -->
+        <div class="coloring-topbar">
+          <div class="coloring-topbar-title">🎨 Digital Coloring Studio</div>
+          <div class="coloring-topbar-actions">
+            <label class="cb-btn" style="cursor:pointer;" title="Load a custom outline image">
+              📂 Load Outline
+              <input id="loadOutlineInput" type="file" accept="image/*" style="display:none;" />
+            </label>
+            <button class="cb-btn" id="cbUndoBtn" type="button" onclick="cbUndo()" title="Undo" disabled>↩ Undo</button>
+            <button class="cb-btn" id="cbRedoBtn" type="button" onclick="cbRedo()" title="Redo" disabled>↪ Redo</button>
+            <button class="cb-btn" id="cbZoomInBtn" type="button" onclick="cbZoom(0.25)" title="Zoom In">➕ Zoom</button>
+            <button class="cb-btn" id="cbZoomOutBtn" type="button" onclick="cbZoom(-0.25)" title="Zoom Out">➖ Zoom</button>
+            <button class="cb-btn" id="cbFitBtn" type="button" onclick="cbFitScreen()" title="Fit to Screen">⊡ Fit</button>
+            <button class="cb-btn" id="cbSaveBtn" type="button" onclick="cbSave()" title="Save Progress">💾 Save</button>
+            <button class="cb-btn" id="cbDownloadBtn" type="button" onclick="cbDownload()" title="Download PNG">⬇ PNG</button>
+            <button class="cb-btn" id="cbFullscreenBtn" type="button" onclick="cbFullscreen()" title="Fullscreen">⛶ Full</button>
+          </div>
+        </div>
+
+        <!-- Body: Left Toolbar + Multilayer Canvas -->
+        <div class="coloring-body">
+          <div class="coloring-leftbar">
+            <button class="tool-btn active" data-tool="pencil" type="button" onclick="setCbTool('pencil', this)" title="Pencil tool">✏️<span>Pencil</span></button>
+            <button class="tool-btn" data-tool="brush" type="button" onclick="setCbTool('brush', this)" title="Smooth brush tool">🖌️<span>Brush</span></button>
+            <button class="tool-btn" data-tool="fill" type="button" onclick="setCbTool('fill', this)" title="Fill enclosed area">🪣<span>Fill</span></button>
+            <button class="tool-btn" data-tool="eraser" type="button" onclick="setCbTool('eraser', this)" title="Erase only your coloring">🧽<span>Eraser</span></button>
+            <div style="font-size:0.72rem; font-weight:900; text-align:center; margin-top:4px;">Size</div>
+            <div class="size-row">
+              <button class="size-btn" type="button" onclick="setCbSize('small', this)" title="Small">S</button>
+              <button class="size-btn active" type="button" onclick="setCbSize('medium', this)" title="Medium">M</button>
+              <button class="size-btn" type="button" onclick="setCbSize('large', this)" title="Large">L</button>
+            </div>
+          </div>
+
+          <div class="coloring-stage-wrap" id="coloringStageWrap">
+            <div class="canvas-stack" id="canvasStack" style="width:680px; height:480px;">
+              <!-- Layer 1: Student Coloring (Bottom) -->
+              <canvas id="colorLayer" width="680" height="480"></canvas>
+              <!-- Layer 2: Protected Locked Outline (Top, multiply blend) -->
+              <canvas id="outlineLayer" width="680" height="480"></canvas>
+              <!-- Layer 3: Tool Preview Overlay -->
+              <canvas id="previewLayer" width="680" height="480"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Toolbar -->
+        <div class="coloring-bottombar">
+          <div class="palette-row" id="cbPalette"></div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span class="current-color-chip">
+              <span class="current-dot" id="currentColorDot" style="background:#e53935;"></span>
+              <span id="currentColorName">Red</span>
+            </span>
+            <button class="btn btn-soft btn-sm" type="button" onclick="cbClear()">🧹 Clear</button>
+            <button class="btn btn-crimson btn-sm" type="button" onclick="confirmResetColoring()">↺ Reset</button>
+          </div>
+          <div class="coloring-cheer" id="coloringCheer">🌟 Great job! Keep coloring!</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="btn btn-check" id="checkBtn8" type="button" onclick="checkActivity8()">✔ Mark Coloring Complete</button>
+        <div class="feedback-banner" id="fb8"></div>
+      </div>
+
+      <div class="section-nav">
+        <button class="btn btn-soft" type="button" onclick="goToSection(7)">⬅ Previous</button>
+        <button class="btn btn-crimson" type="button" onclick="openResults(true)">📊 Submit &amp; View Results</button>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS DASHBOARD ===================== -->
+    <section class="section-card" id="section-results">
+      <div class="results-hero">
+        <div style="font-size:0.9rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; opacity:0.9;">
+          Mr. Rocha’s English Class • Official Results
+        </div>
+        <h2 style="font-size:1.85rem; margin:6px 0;" id="resStudentMeta">Student: — | Date: —</h2>
+        <div class="results-score-big" id="resScoreBig">0%</div>
+        <div style="font-size:1.25rem; font-weight:800; margin-top:4px;" id="resGradeLine">Grade: —</div>
+        <p style="max-width:680px; margin:10px auto 0; font-weight:600;" id="resChristmasMsg"></p>
+      </div>
+
+      <div class="no-print" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+        <button class="btn btn-primary" type="button" onclick="window.print()">🖨️ Print Results</button>
+        <button class="btn btn-soft" type="button" onclick="goToSection(0)">↺ Back to Worksheet</button>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 style="font-weight:900; color:var(--primary);">📊 Scores by Activity (%)</h3>
+          <canvas id="barChartCanvas" width="520" height="270"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 style="font-weight:900; color:var(--crimson);">🍩 Overall Breakdown</h3>
+          <canvas id="donutChartCanvas" width="270" height="270"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card" style="text-align:left; margin-bottom:20px;">
+        <h3 style="font-weight:900; color:var(--primary); margin-bottom:12px;">📈 Activity Progress Bars</h3>
+        <div id="horizontalBarsContainer"></div>
+      </div>
+
+      <div>
+        <h3 style="font-weight:900; color:var(--crimson); font-size:1.2rem;">🌟 8 Personalized Recommendations for You</h3>
+        <div class="rec-list" id="recommendationsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Modal Dialog (replaces alert/confirm) -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="color:var(--primary); margin-bottom:8px;">Confirm</h3>
+      <p id="modalMessage" style="font-weight:700;"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       STATE & NAVIGATION
+       ===================================================================== */
+    const sectionNames = [
+      "Intro", "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "Act 6", "Act 7", "Act 8", "Results"
+    ];
+    let currentSection = 0;
+
+    // Activity scores: { earned, total, checked }
+    const scores = {
+      1: { earned: 0, total: 3, checked: false },
+      2: { earned: 0, total: 3, checked: false },
+      3: { earned: 0, total: 8, checked: false },
+      4: { earned: 0, total: 8, checked: false },
+      5: { earned: 0, total: 32, checked: false },
+      6: { earned: 0, total: 4, checked: false },
+      7: { earned: 0, total: 10, checked: false },
+      8: { earned: 0, total: 1, checked: false }
+    };
+
+    function showModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      if (onConfirm) {
+        const cancelBtn = document.createElement("button");
+        cancelBtn.className = "btn btn-soft";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.onclick = () => document.getElementById("customModal").classList.remove("show");
+        const okBtn = document.createElement("button");
+        okBtn.className = "btn btn-crimson";
+        okBtn.textContent = "Yes, Reset";
+        okBtn.onclick = () => {
+          document.getElementById("customModal").classList.remove("show");
+          onConfirm();
+        };
+        actions.appendChild(cancelBtn);
+        actions.appendChild(okBtn);
+      } else {
+        const okBtn = document.createElement("button");
+        okBtn.className = "btn btn-primary";
+        okBtn.textContent = "OK";
+        okBtn.onclick = () => document.getElementById("customModal").classList.remove("show");
+        actions.appendChild(okBtn);
+      }
+      document.getElementById("customModal").classList.add("show");
+    }
+
+    function buildNavPills() {
+      const container = document.getElementById("navPills");
+      container.innerHTML = "";
+      sectionNames.forEach((label, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (idx === currentSection ? " active" : "");
+        if (idx >= 1 && idx <= 8 && scores[idx].checked) btn.classList.add("done");
+        btn.textContent = idx === 9 ? "📊 Results" : label;
+        btn.onclick = () => (idx === 9 ? openResults(true) : goToSection(idx));
+        container.appendChild(btn);
+      });
+    }
+
+    function updateProgressUI() {
+      const checkedCount = Object.values(scores).filter(s => s.checked).length;
+      const pct = Math.round((checkedCount / 8) * 100);
+      document.getElementById("progressSectionLabel").textContent =
+        currentSection === 0 ? "Introduction" :
+        currentSection === 9 ? "Results Dashboard" :
+        `Activity ${currentSection} of 8`;
+      document.getElementById("progressPctLabel").textContent = `Progress: ${pct}% (${checkedCount} / 8 checked)`;
+      document.getElementById("progressBarFill").style.width = `${Math.max(8, pct)}%`;
+      buildNavPills();
+    }
+
+    function goToSection(idx) {
+      document.querySelectorAll(".section-card").forEach(el => el.classList.remove("active"));
+      const targetId = idx === 9 ? "section-results" : `section-${idx}`;
+      document.getElementById(targetId).classList.add("active");
+      currentSection = idx;
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Dark / Light Mode Toggle
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeToggleBtn").textContent = isDark ? "🌙 Dark Mode" : "☀️ Light Mode";
+      if (currentSection === 9) renderResultsCharts();
+    });
+
+    // Web Speech API Helper
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showModal("Audio Not Supported", "Your browser does not support text-to-speech.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Video1 fallback listener
+    const vid1 = document.getElementById("video1");
+    vid1.addEventListener("error", () => {
+      document.getElementById("video1Fallback").style.display = "block";
+    }, true);
+
+    /* =====================================================================
+       ACTIVITY 1 & 2: SENTENCE WRITING CHECKS
+       ===================================================================== */
+    function gradeThreeSentences(prefix, actNum, fbId, btnId) {
+      if (scores[actNum].checked) return;
+      let earned = 0;
+      for (let i = 1; i <= 3; i++) {
+        const inp = document.getElementById(`${prefix}${i}`);
+        const st = document.getElementById(`${prefix}${i}-status`);
+        const val = inp.value.trim();
+        const words = val.split(/\s+/).filter(Boolean);
+        inp.disabled = true;
+        if (words.length >= 3 && /^[A-Za-z]/.test(val)) {
+          earned++;
+          inp.style.borderColor = "var(--correct-border)";
+          st.className = "item-status status-ok";
+          st.textContent = "✔ Great complete sentence!";
+        } else {
+          inp.style.borderColor = "var(--wrong-border)";
+          st.className = "item-status status-bad";
+          st.textContent = "✘ Please write a complete sentence with at least 3 words.";
+        }
+      }
+      scores[actNum].earned = earned;
+      scores[actNum].checked = true;
+      document.getElementById(btnId).disabled = true;
+      const fb = document.getElementById(fbId);
+      fb.className = "feedback-banner show " + (earned === 3 ? "fb-ok" : "fb-warn");
+      fb.textContent = `You earned ${earned} / 3 points! Answers are now locked.`;
+      updateProgressUI();
+    }
+
+    function checkActivity1() { gradeThreeSentences("a1s", 1, "fb1", "checkBtn1"); }
+    function checkActivity2() { gradeThreeSentences("a2s", 2, "fb2", "checkBtn2"); }
+
+    /* =====================================================================
+       ACTIVITY 3: 16-LINE CONVERSATION MATCHING WITH DYNAMIC CROSS-OUT
+       ===================================================================== */
+    const convoPairs = [
+      { a: "Hi! Are you ready for Christmas?", b: "Yes, I am very happy for Christmas!" },
+      { a: "What do we put on the tree?", b: "We put a big star on top." },
+      { a: "Do we sing Christmas songs today?", b: "Yes, we sing songs about baby Jesus." },
+      { a: "When do we go to church?", b: "We go to church with Mom and Dad tonight." },
+      { a: "Who is in the manger?", b: "Baby Jesus is in the manger." },
+      { a: "What do we eat after church?", b: "We eat warm cookies and drink hot chocolate." },
+      { a: "Do you like to give gifts?", b: "Yes, I love giving gifts to our family." },
+      { a: "Merry Christmas, big brother!", b: "Merry Christmas, little brother! God bless you!" }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const shuffledB = shuffleArray(convoPairs.map(p => p.b));
+
+    function initActivity3() {
+      const container = document.getElementById("conversationContainer");
+      container.innerHTML = "";
+      convoPairs.forEach((pair, idx) => {
+        const row = document.createElement("div");
+        row.className = "dialogue-row";
+        row.innerHTML = `
+          <div>
+            <div class="speaker-tag">Person A (7-year-old brother)</div>
+            <div class="line-a">"${pair.a}"</div>
+          </div>
+          <div>
+            <div class="speaker-tag b-tag">Person B (11-year-old brother)</div>
+            <select class="shiny-select convo-select" id="convo-${idx}" data-idx="${idx}" onchange="updateConvoCrossOut()">
+              <option value="">— Choose Person B's response —</option>
+              ${shuffledB.map(opt => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`).join("")}
+            </select>
+            <div class="item-status" id="convo-status-${idx}"></div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function updateConvoCrossOut() {
+      const selects = [...document.querySelectorAll(".convo-select")];
+      const chosen = selects.map(s => s.value).filter(Boolean);
+      selects.forEach(sel => {
+        const myVal = sel.value;
+        [...sel.options].forEach(opt => {
+          if (!opt.value) return;
+          const usedElsewhere = chosen.includes(opt.value) && opt.value !== myVal;
+          opt.disabled = usedElsewhere;
+          opt.style.textDecoration = usedElsewhere ? "line-through" : "none";
+          opt.style.color = usedElsewhere ? "#94a3b8" : "";
+          opt.textContent = usedElsewhere ? `[Used] ${opt.value}` : opt.value;
+        });
+      });
+    }
+
+    function checkActivity3() {
+      if (scores[3].checked) return;
+      let earned = 0;
+      convoPairs.forEach((pair, idx) => {
+        const sel = document.getElementById(`convo-${idx}`);
+        const st = document.getElementById(`convo-status-${idx}`);
+        sel.disabled = true;
+        if (sel.value === pair.b) {
+          earned++;
+          st.className = "item-status status-ok";
+          st.textContent = "✔ Correct!";
+        } else {
+          st.className = "item-status status-bad";
+          st.textContent = `✘ Correct answer: "${pair.b}"`;
+        }
+      });
+      scores[3].earned = earned;
+      scores[3].checked = true;
+      document.getElementById("checkBtn3").disabled = true;
+      const fb = document.getElementById("fb3");
+      fb.className = "feedback-banner show " + (earned === 8 ? "fb-ok" : "fb-warn");
+      fb.textContent = `You matched ${earned} / 8 lines correctly! Answers are now locked.`;
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       ACTIVITY 4: LISTEN AND WRITE
+       ===================================================================== */
+    const listenKey = [
+      "I play at Christmas.",
+      "I pray at Christmas.",
+      "I sing at Christmas.",
+      "I eat at Christmas.",
+      "I dance at Christmas.",
+      "I ride my bike at Christmas.",
+      "I get presents at Christmas.",
+      "I go to church at Christmas."
+    ];
+
+    function initActivity4() {
+      const c = document.getElementById("audioItemsContainer");
+      c.innerHTML = "";
+      listenKey.forEach((sentence, idx) => {
+        const num = idx + 1;
+        const div = document.createElement("div");
+        div.className = "audio-item";
+        div.innerHTML = `
+          <div class="audio-controls-row">
+            <strong>${num}.</strong>
+            <audio controls src="Audio${num}.mp3"></audio>
+            <button class="btn btn-gold btn-sm" type="button" onclick="speakText('${sentence.replace(/'/g, "\\'")}')">🔊 Read Aloud</button>
+          </div>
+          <input type="text" class="shiny-input" id="listen-${idx}" placeholder="Type what you hear..." />
+          <div class="item-status" id="listen-status-${idx}"></div>
+        `;
+        c.appendChild(div);
+      });
+    }
+
+    function normalizeText(str) {
+      return str.toLowerCase().trim().replace(/[.!?]+$/, "").replace(/\s+/g, " ");
+    }
+
+    function checkActivity4() {
+      if (scores[4].checked) return;
+      let earned = 0;
+      listenKey.forEach((ans, idx) => {
+        const inp = document.getElementById(`listen-${idx}`);
+        const st = document.getElementById(`listen-status-${idx}`);
+        inp.disabled = true;
+        if (normalizeText(inp.value) === normalizeText(ans)) {
+          earned++;
+          st.className = "item-status status-ok";
+          st.textContent = "✔ Exact match!";
+        } else {
+          st.className = "item-status status-bad";
+          st.textContent = `✘ Correct answer: "${ans}"`;
+        }
+      });
+      scores[4].earned = earned;
+      scores[4].checked = true;
+      document.getElementById("checkBtn4").disabled = true;
+      const fb = document.getElementById("fb4");
+      fb.className = "feedback-banner show " + (earned === 8 ? "fb-ok" : "fb-warn");
+      fb.textContent = `You wrote ${earned} / 8 sentences correctly! Answers are now locked.`;
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       ACTIVITY 5: 32-PIECE JIGSAW PUZZLE (8 cols x 4 rows)
+       ===================================================================== */
+    let puzzleImgDataUrl = "";
+    let puzzleTimerInterval = null;
+    let puzzleSeconds = 0;
+    let selectedPieceEl = null;
+
+    function createFallbackPuzzleImage() {
+      const c = document.createElement("canvas");
+      c.width = 800;
+      c.height = 400;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 0, 400);
+      g.addColorStop(0, "#0b1e3d");
+      g.addColorStop(1, "#1e4b7a");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 800, 400);
+      // Hills
+      ctx.fillStyle = "#14532d";
+      ctx.beginPath(); ctx.ellipse(200, 390, 320, 120, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#166534";
+      ctx.beginPath(); ctx.ellipse(620, 400, 340, 130, 0, 0, Math.PI * 2); ctx.fill();
+      // Star of Bethlehem
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.arc(400, 75, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fef9c3";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(400, 20); ctx.lineTo(400, 130);
+      ctx.moveTo(340, 75); ctx.lineTo(460, 75);
+      ctx.stroke();
+      // Stable
+      ctx.fillStyle = "#7c2d12";
+      ctx.beginPath(); ctx.moveTo(260, 220); ctx.lineTo(400, 140); ctx.lineTo(540, 220); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#9a3412";
+      ctx.fillRect(290, 220, 220, 130);
+      ctx.fillStyle = "#fef3c7";
+      ctx.fillRect(340, 250, 120, 100);
+      // Manger
+      ctx.fillStyle = "#b45309";
+      ctx.fillRect(365, 315, 70, 25);
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath(); ctx.arc(400, 305, 16, 0, Math.PI * 2); ctx.fill();
+      // Trees
+      ctx.fillStyle = "#15803d";
+      [[120, 200], [680, 200]].forEach(([x, y]) => {
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 55, y + 130); ctx.lineTo(x + 55, y + 130); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath(); ctx.arc(x - 18, y + 65, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath(); ctx.arc(x + 18, y + 95, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#15803d";
+      });
+      ctx.fillStyle = "#fef9c3";
+      ctx.font = "bold 30px Nunito, Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("Merry Christmas!", 400, 385);
+      return c.toDataURL("image/png");
+    }
+
+    function startPuzzleTimer() {
+      clearInterval(puzzleTimerInterval);
+      puzzleSeconds = 0;
+      const el = document.getElementById("puzzleTimer");
+      el.textContent = "⏱ 00:00";
+      puzzleTimerInterval = setInterval(() => {
+        if (scores[5].checked) return;
+        puzzleSeconds++;
+        const m = String(Math.floor(puzzleSeconds / 60)).padStart(2, "0");
+        const s = String(puzzleSeconds % 60).padStart(2, "0");
+        el.textContent = `⏱ ${m}:${s}`;
+      }, 1000);
+    }
+
+    function buildPuzzlePieces() {
+      const board = document.getElementById("puzzleBoard");
+      const tray = document.getElementById("puzzleTray");
+      board.innerHTML = "";
+      tray.innerHTML = "";
+      selectedPieceEl = null;
+
+      // 32 board slots (8x4)
+      for (let i = 0; i < 32; i++) {
+        const slot = document.createElement("div");
+        slot.className = "puzzle-slot";
+        slot.dataset.slot = i;
+        slot.addEventListener("dragover", e => { e.preventDefault(); slot.classList.add("drag-over"); });
+        slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+        slot.addEventListener("drop", e => {
+          e.preventDefault();
+          slot.classList.remove("drag-over");
+          if (scores[5].checked) return;
+          const pieceIdx = e.dataTransfer.getData("text/plain");
+          const pieceEl = document.querySelector(`.puzzle-piece[data-piece="${pieceIdx}"]`);
+          if (pieceEl) placePieceInSlot(pieceEl, slot);
+        });
+        slot.addEventListener("click", () => {
+          if (scores[5].checked) return;
+          if (selectedPieceEl) {
+            placePieceInSlot(selectedPieceEl, slot);
+            selectedPieceEl.classList.remove("selected");
+            selectedPieceEl = null;
+          }
+        });
+        board.appendChild(slot);
+      }
+
+      // 32 shuffled pieces (NO numbers shown!)
+      const indices = shuffleArray([...Array(32).keys()]);
+      indices.forEach(idx => {
+        const col = idx % 8;
+        const row = Math.floor(idx / 8);
+        const piece = document.createElement("div");
+        piece.className = "puzzle-piece";
+        piece.dataset.piece = idx;
+        piece.draggable = true;
+        piece.style.backgroundImage = `url('${puzzleImgDataUrl}')`;
+        piece.style.backgroundSize = "800% 400%";
+        piece.style.backgroundPosition = `${(col / 7) * 100}% ${(row / 3) * 100}%`;
+
+        piece.addEventListener("dragstart", e => {
+          if (scores[5].checked) { e.preventDefault(); return; }
+          e.dataTransfer.setData("text/plain", idx);
+        });
+        piece.addEventListener("click", e => {
+          e.stopPropagation();
+          if (scores[5].checked) return;
+          if (selectedPieceEl) selectedPieceEl.classList.remove("selected");
+          if (selectedPieceEl === piece) {
+            selectedPieceEl = null;
+          } else {
+            selectedPieceEl = piece;
+            piece.classList.add("selected");
+          }
+        });
+        tray.appendChild(piece);
+      });
+
+      tray.addEventListener("dragover", e => e.preventDefault());
+      tray.addEventListener("drop", e => {
+        e.preventDefault();
+        if (scores[5].checked) return;
+        const pieceIdx = e.dataTransfer.getData("text/plain");
+        const pieceEl = document.querySelector(`.puzzle-piece[data-piece="${pieceIdx}"]`);
+        if (pieceEl) tray.appendChild(pieceEl);
+      });
+
+      startPuzzleTimer();
+    }
+
+    function placePieceInSlot(pieceEl, slot) {
+      const tray = document.getElementById("puzzleTray");
+      if (slot.firstChild) tray.appendChild(slot.firstChild);
+      slot.appendChild(pieceEl);
+    }
+
+    function initActivity5() {
+      const img = new Image();
+      img.onload = () => {
+        puzzleImgDataUrl = "Image4.jpg";
+        document.getElementById("puzzleTargetImg").src = puzzleImgDataUrl;
+        buildPuzzlePieces();
+      };
+      img.onerror = () => {
+        puzzleImgDataUrl = createFallbackPuzzleImage();
+        document.getElementById("puzzleTargetImg").src = puzzleImgDataUrl;
+        buildPuzzlePieces();
+      };
+      img.src = "Image4.jpg";
+    }
+
+    function resetPuzzle() {
+      if (scores[5].checked) return;
+      buildPuzzlePieces();
+    }
+
+    function checkActivity5() {
+      if (scores[5].checked) return;
+      clearInterval(puzzleTimerInterval);
+      let correct = 0;
+      document.querySelectorAll(".puzzle-slot").forEach(slot => {
+        const piece = slot.firstChild;
+        if (piece && piece.dataset.piece === slot.dataset.slot) {
+          correct++;
+          slot.classList.add("correct-slot");
+        } else {
+          slot.classList.add("wrong-slot");
+        }
+      });
+      scores[5].earned = correct;
+      scores[5].checked = true;
+      document.getElementById("checkBtn5").disabled = true;
+      document.getElementById("puzzleResetBtn").disabled = true;
+      const fb = document.getElementById("fb5");
+      fb.className = "feedback-banner show " + (correct === 32 ? "fb-ok" : "fb-warn");
+      fb.textContent = `You placed ${correct} / 32 pieces in the correct spot! The board is now locked.`;
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       ACTIVITY 6: LISTEN AND READ — "MY CHRISTMAS"
+       ===================================================================== */
+    const storyFullText =
+      "My Christmas. My name is Tom. I am seven years old. I love Christmas! " +
+      "At Christmas, I help my mom. We put up our Christmas tree. I put a star on the tree. " +
+      "I sing Christmas songs. I make Christmas cards. I give gifts to my family. " +
+      "My family is Catholic. We love Jesus. We pray together. We go to church on Christmas. I see baby Jesus in the manger. " +
+      "At home, I play with my brother. We eat Christmas cookies. We drink hot chocolate. " +
+      "I read a Christmas book. I watch a Christmas movie. I help my dad. " +
+      "At night, I hug my mom and dad. I say, Merry Christmas! I am happy. I love my family. I love Christmas!";
+
+    const mcqData = [
+      { q: "1. How old is Tom?", opts: ["A. Six years old", "B. Eight years old", "C. Seven years old"], ans: 2 },
+      { q: "2. What does Tom put on the Christmas tree?", opts: ["A. A star", "B. A bell", "C. A gift"], ans: 0 },
+      { q: "3. Where does Tom go on Christmas?", opts: ["A. To the park", "B. To church", "C. To school"], ans: 1 },
+      { q: "4. What does Tom do with his brother?", opts: ["A. He rides a bike.", "B. He plays soccer.", "C. He plays at home."], ans: 2 }
+    ];
+
+    function initActivity6() {
+      const c = document.getElementById("mcqContainer");
+      c.innerHTML = "";
+      mcqData.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "mcq-card";
+        card.innerHTML = `
+          <div class="mcq-q">${item.q}</div>
+          <div class="mcq-options">
+            ${item.opts.map((opt, oi) => `
+              <label class="mcq-option">
+                <input type="radio" name="mcq-${idx}" value="${oi}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="item-status" id="mcq-status-${idx}"></div>
+        `;
+        c.appendChild(card);
+      });
+    }
+
+    function checkActivity6() {
+      if (scores[6].checked) return;
+      let earned = 0;
+      mcqData.forEach((item, idx) => {
+        const radios = document.querySelectorAll(`input[name="mcq-${idx}"]`);
+        let picked = -1;
+        radios.forEach(r => { if (r.checked) picked = Number(r.value); r.disabled = true; });
+        const st = document.getElementById(`mcq-status-${idx}`);
+        if (picked === item.ans) {
+          earned++;
+          st.className = "item-status status-ok";
+          st.textContent = "✔ Correct!";
+        } else {
+          st.className = "item-status status-bad";
+          st.textContent = `✘ Correct answer: ${item.opts[item.ans]}`;
+        }
+      });
+      scores[6].earned = earned;
+      scores[6].checked = true;
+      document.getElementById("checkBtn6").disabled = true;
+      const fb = document.getElementById("fb6");
+      fb.className = "feedback-banner show " + (earned === 4 ? "fb-ok" : "fb-warn");
+      fb.textContent = `You answered ${earned} / 4 questions correctly! Answers are now locked.`;
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       ACTIVITY 7: SENTENCE SCRAMBLE (10 A1 CHRISTMAS SENTENCES)
+       ===================================================================== */
+    const scrambleSentences = [
+      "Jesus is born on Christmas Day.",
+      "We go to church with family.",
+      "I see a bright yellow star.",
+      "Mom and I decorate the tree.",
+      "We pray together before we eat.",
+      "I give gifts to my brother.",
+      "We drink warm hot chocolate today.",
+      "The baby sleeps in the manger.",
+      "We sing happy songs about Jesus.",
+      "I love Christmas with my family."
+    ];
+
+    function initActivity7() {
+      const c = document.getElementById("scrambleContainer");
+      c.innerHTML = "";
+      scrambleSentences.forEach((sent, idx) => {
+        const words = shuffleArray(sent.split(" "));
+        const card = document.createElement("div");
+        card.className = "scramble-card";
+        card.innerHTML = `
+          <div class="scramble-head">
+            <strong>Sentence ${idx + 1}</strong>
+            <button class="btn btn-gold btn-sm" type="button" onclick="speakText('${sent.replace(/'/g, "\\'")}')">🔊 Listen</button>
+          </div>
+          <div class="drop-zone-shiny" id="scr-zone-${idx}" data-idx="${idx}"></div>
+          <div class="word-bank" id="scr-bank-${idx}" data-idx="${idx}"></div>
+          <div class="item-status" id="scr-status-${idx}"></div>
+        `;
+        c.appendChild(card);
+
+        const zone = card.querySelector(`#scr-zone-${idx}`);
+        const bank = card.querySelector(`#scr-bank-${idx}`);
+
+        [zone, bank].forEach(area => {
+          area.addEventListener("dragover", e => e.preventDefault());
+          area.addEventListener("drop", e => {
+            e.preventDefault();
+            if (scores[7].checked) return;
+            const tileId = e.dataTransfer.getData("text/plain");
+            const tile = document.getElementById(tileId);
+            if (tile && tile.dataset.idx === String(idx)) area.appendChild(tile);
+          });
+        });
+
+        words.forEach((w, wi) => {
+          const tile = document.createElement("div");
+          tile.className = "word-tile";
+          tile.id = `wt-${idx}-${wi}`;
+          tile.dataset.idx = idx;
+          tile.textContent = w;
+          tile.draggable = true;
+          tile.addEventListener("dragstart", e => {
+            if (scores[7].checked) { e.preventDefault(); return; }
+            e.dataTransfer.setData("text/plain", tile.id);
+          });
+          tile.addEventListener("click", () => {
+            if (scores[7].checked) return;
+            if (tile.parentElement === bank) zone.appendChild(tile);
+            else bank.appendChild(tile);
+          });
+          bank.appendChild(tile);
+        });
+      });
+    }
+
+    function checkActivity7() {
+      if (scores[7].checked) return;
+      let earned = 0;
+      scrambleSentences.forEach((sent, idx) => {
+        const zone = document.getElementById(`scr-zone-${idx}`);
+        const built = [...zone.querySelectorAll(".word-tile")].map(t => t.textContent).join(" ");
+        const st = document.getElementById(`scr-status-${idx}`);
+        if (normalizeText(built) === normalizeText(sent)) {
+          earned++;
+          st.className = "item-status status-ok";
+          st.textContent = "✔ Correct sentence!";
+        } else {
+          st.className = "item-status status-bad";
+          st.textContent = `✘ Correct: "${sent}"`;
+        }
+      });
+      scores[7].earned = earned;
+      scores[7].checked = true;
+      document.getElementById("checkBtn7").disabled = true;
+      const fb = document.getElementById("fb7");
+      fb.className = "feedback-banner show " + (earned === 10 ? "fb-ok" : "fb-warn");
+      fb.textContent = `You built ${earned} / 10 sentences correctly! Answers are now locked.`;
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       ACTIVITY 8: PROTECTED MULTILAYER DIGITAL COLORING BOOK
+       ===================================================================== */
+    const CB_COLORS = [
+      { name: "Red", hex: "#e53935" },
+      { name: "Orange", hex: "#fb8c00" },
+      { name: "Yellow", hex: "#fdd835" },
+      { name: "Green", hex: "#43a047" },
+      { name: "Light blue", hex: "#4fc3f7" },
+      { name: "Dark blue", hex: "#1e40af" },
+      { name: "Purple", hex: "#8e24aa" },
+      { name: "Pink", hex: "#f06292" },
+      { name: "Brown", hex: "#795548" },
+      { name: "Black", hex: "#111827" }
+    ];
+
+    const colorCanvas = document.getElementById("colorLayer");
+    const colorCtx = colorCanvas.getContext("2d", { willReadFrequently: true });
+    const outlineCanvas = document.getElementById("outlineLayer");
+    const outlineCtx = outlineCanvas.getContext("2d", { willReadFrequently: true });
+    const previewCanvas = document.getElementById("previewLayer");
+    const previewCtx = previewCanvas.getContext("2d");
+
+    let cbTool = "pencil";
+    let cbColor = CB_COLORS[0].hex;
+    let cbSize = "medium";
+    let cbZoomLevel = 1;
+    let cbDrawing = false;
+    let cbHistory = [];
+    let cbRedoStack = [];
+
+    function updateCbHistoryButtons() {
+      const undoBtn = document.getElementById("cbUndoBtn");
+      const redoBtn = document.getElementById("cbRedoBtn");
+      if (undoBtn) undoBtn.disabled = cbHistory.length <= 1;
+      if (redoBtn) redoBtn.disabled = cbRedoStack.length === 0;
+    }
+
+    function getStrokeWidth() {
+      const map = {
+        pencil: { small: 3, medium: 7, large: 14 },
+        brush:  { small: 6, medium: 14, large: 26 },
+        eraser: { small: 10, medium: 22, large: 36 }
+      };
+      return (map[cbTool] && map[cbTool][cbSize]) || 8;
+    }
+
+    function pushCbHistory() {
+      if (cbHistory.length >= 25) cbHistory.shift();
+      cbHistory.push(colorCtx.getImageData(0, 0, colorCanvas.width, colorCanvas.height));
+      cbRedoStack = [];
+      updateCbHistoryButtons();
+    }
+
+    function pushCbHistory() {
+      if (cbHistory.length >= 25) cbHistory.shift();
+      cbHistory.push(colorCtx.getImageData(0, 0, colorCanvas.width, colorCanvas.height));
+      cbRedoStack = [];
+    }
+
+    function drawFallbackChristmasOutline() {
+      const w = outlineCanvas.width, h = outlineCanvas.height;
+      outlineCtx.fillStyle = "#ffffff";
+      outlineCtx.fillRect(0, 0, w, h);
+      outlineCtx.strokeStyle = "#000000";
+      outlineCtx.lineWidth = 6;
+      outlineCtx.lineJoin = "round";
+      outlineCtx.lineCap = "round";
+
+      // Frame border
+      outlineCtx.strokeRect(18, 18, w - 36, h - 36);
+
+      // Star of Bethlehem (Top Center)
+      outlineCtx.beginPath();
+      const sx = 340, sy = 92;
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 48 : 20;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = sx + Math.cos(a) * r;
+        const py = sy + Math.sin(a) * r;
+        if (i === 0) outlineCtx.moveTo(px, py);
+        else outlineCtx.lineTo(px, py);
+      }
+      outlineCtx.closePath();
+      outlineCtx.stroke();
+
+      // Christmas Tree (Left)
+      outlineCtx.beginPath();
+      outlineCtx.moveTo(155, 165); outlineCtx.lineTo(75, 290); outlineCtx.lineTo(235, 290); outlineCtx.closePath();
+      outlineCtx.stroke();
+      outlineCtx.beginPath();
+      outlineCtx.moveTo(155, 250); outlineCtx.lineTo(60, 380); outlineCtx.lineTo(250, 380); outlineCtx.closePath();
+      outlineCtx.stroke();
+      outlineCtx.strokeRect(135, 380, 40, 50);
+
+      // Ornaments on tree
+      [[155, 235], [125, 325], [185, 325], [155, 355]].forEach(([ox, oy]) => {
+        outlineCtx.beginPath(); outlineCtx.arc(ox, oy, 14, 0, Math.PI * 2); outlineCtx.stroke();
+      });
+
+      // Nativity Manger (Center-Right)
+      outlineCtx.beginPath();
+      outlineCtx.moveTo(310, 260); outlineCtx.lineTo(465, 180); outlineCtx.lineTo(620, 260); outlineCtx.closePath();
+      outlineCtx.stroke();
+      outlineCtx.strokeRect(335, 260, 260, 170);
+      // Manger crib
+      outlineCtx.beginPath();
+      outlineCtx.moveTo(405, 370); outlineCtx.lineTo(525, 370); outlineCtx.lineTo(505, 420); outlineCtx.lineTo(425, 420); outlineCtx.closePath();
+      outlineCtx.stroke();
+      // Baby Jesus head
+      outlineCtx.beginPath(); outlineCtx.arc(465, 352, 24, 0, Math.PI * 2); outlineCtx.stroke();
+
+      // Bells (Top Corners)
+      [[85, 95], [595, 95]].forEach(([bx, by]) => {
+        outlineCtx.beginPath();
+        outlineCtx.arc(bx, by, 26, Math.PI, 0);
+        outlineCtx.lineTo(bx + 34, by + 38);
+        outlineCtx.lineTo(bx - 34, by + 38);
+        outlineCtx.closePath();
+        outlineCtx.stroke();
+        outlineCtx.beginPath(); outlineCtx.arc(bx, by + 40, 8, 0, Math.PI * 2); outlineCtx.stroke();
+      });
+    }
+
+    function initColoringBook() {
+      // Build 10 circular color swatches
+      const pal = document.getElementById("cbPalette");
+      pal.innerHTML = "";
+      CB_COLORS.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "color-swatch" + (i === 0 ? " active" : "");
+        b.style.background = c.hex;
+        b.title = c.name;
+        b.onclick = () => {
+          cbColor = c.hex;
+          document.querySelectorAll(".color-swatch").forEach(el => el.classList.remove("active"));
+          b.classList.add("active");
+          document.getElementById("currentColorDot").style.background = c.hex;
+          document.getElementById("currentColorName").textContent = c.name;
+          document.getElementById("coloringCheer").textContent = `🎨 Great choice! Coloring with ${c.name}!`;
+        };
+        pal.appendChild(b);
+      });
+
+      // Layer 1 white base
+      colorCtx.fillStyle = "#ffffff";
+      colorCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+
+      // Load Image6 outline with graceful fallback
+      const img = new Image();
+      img.onload = () => {
+        outlineCtx.fillStyle = "#ffffff";
+        outlineCtx.fillRect(0, 0, outlineCanvas.width, outlineCanvas.height);
+        const scale = Math.min(outlineCanvas.width / img.width, outlineCanvas.height / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        outlineCtx.drawImage(img, (outlineCanvas.width - dw) / 2, (outlineCanvas.height - dh) / 2, dw, dh);
+      };
+      img.onerror = () => drawFallbackChristmasOutline();
+      img.src = "Image6.jpg";
+
+      // Teacher custom outline loader
+      document.getElementById("loadOutlineInput").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const customImg = new Image();
+          customImg.onload = () => {
+            outlineCtx.fillStyle = "#ffffff";
+            outlineCtx.fillRect(0, 0, outlineCanvas.width, outlineCanvas.height);
+            const scale = Math.min(outlineCanvas.width / customImg.width, outlineCanvas.height / customImg.height);
+            const dw = customImg.width * scale, dh = customImg.height * scale;
+            outlineCtx.drawImage(customImg, (outlineCanvas.width - dw) / 2, (outlineCanvas.height - dh) / 2, dw, dh);
+          };
+          customImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Pointer Events for smooth mouse, touch, and stylus support
+      colorCanvas.addEventListener("pointerdown", onCbPointerDown);
+      colorCanvas.addEventListener("pointermove", onCbPointerMove);
+      window.addEventListener("pointerup", () => { cbDrawing = false; previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height); });
+      pushCbHistory();
+    }
+
+    function getCanvasCoords(e) {
+      const rect = colorCanvas.getBoundingClientRect();
+      return {
+        x: Math.floor(((e.clientX - rect.left) / rect.width) * colorCanvas.width),
+        y: Math.floor(((e.clientY - rect.top) / rect.height) * colorCanvas.height)
+      };
+    }
+
+    function onCbPointerDown(e) {
+      const pt = getCanvasCoords(e);
+      if (cbTool === "fill") {
+        pushCbHistory();
+        floodFillProtected(pt.x, pt.y, cbColor);
+        return;
+      }
+      cbDrawing = true;
+      pushCbHistory();
+      colorCtx.beginPath();
+      colorCtx.moveTo(pt.x, pt.y);
+      drawStrokePoint(pt.x, pt.y);
+    }
+
+    function onCbPointerMove(e) {
+      const pt = getCanvasCoords(e);
+      // Tool preview ring on Layer 3
+      previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      if (cbTool !== "fill") {
+        previewCtx.strokeStyle = cbTool === "eraser" ? "#64748b" : cbColor;
+        previewCtx.lineWidth = 2;
+        previewCtx.beginPath();
+        previewCtx.arc(pt.x, pt.y, getStrokeWidth() / 2, 0, Math.PI * 2);
+        previewCtx.stroke();
+      }
+      if (!cbDrawing) return;
+      drawStrokePoint(pt.x, pt.y);
+    }
+
+    function drawStrokePoint(x, y) {
+      colorCtx.save();
+      colorCtx.lineWidth = getStrokeWidth();
+      colorCtx.lineCap = "round";
+      colorCtx.lineJoin = "round";
+      if (cbTool === "eraser") {
+        // Erase only on the student coloring layer (Layer 2); Layer 1 outline is untouched
+        colorCtx.globalCompositeOperation = "destination-out";
+        colorCtx.strokeStyle = "rgba(0,0,0,1)";
+        colorCtx.globalAlpha = 1.0;
+      } else {
+        colorCtx.globalCompositeOperation = "source-over";
+        colorCtx.strokeStyle = cbColor;
+        colorCtx.globalAlpha = cbTool === "brush" ? 0.85 : 1.0;
+      }
+      colorCtx.lineTo(x, y);
+      colorCtx.stroke();
+      colorCtx.beginPath();
+      colorCtx.moveTo(x, y);
+      colorCtx.restore();
+    }
+
+    // Flood fill strictly bounded by the protected black outline layer pixels
+    function floodFillProtected(startX, startY, hex) {
+      const w = colorCanvas.width, h = colorCanvas.height;
+      if (startX < 0 || startX >= w || startY < 0 || startY >= h) return;
+      const outlineData = outlineCtx.getImageData(0, 0, w, h).data;
+      const imgData = colorCtx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+
+      const rNew = parseInt(hex.slice(1, 3), 16);
+      const gNew = parseInt(hex.slice(3, 5), 16);
+      const bNew = parseInt(hex.slice(5, 7), 16);
+
+      const isOutline = (idx) => outlineData[idx] < 140 && outlineData[idx + 1] < 140 && outlineData[idx + 2] < 140;
+      if (isOutline((startY * w + startX) * 4)) return;
+
+      const visited = new Uint8Array(w * h);
+      const stack = [[startX, startY]];
+      while (stack.length) {
+        const [x, y] = stack.pop();
+        if (x < 0 || x >= w || y < 0 || y >= h) continue;
+        const p = y * w + x;
+        if (visited[p]) continue;
+        const idx = p * 4;
+        if (isOutline(idx)) continue;
+        visited[p] = 1;
+        data[idx] = rNew; data[idx + 1] = gNew; data[idx + 2] = bNew; data[idx + 3] = 255;
+        stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+      }
+      colorCtx.putImageData(imgData, 0, 0);
+    }
+
+    function setCbTool(tool, btn) {
+      cbTool = tool;
+      document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function setCbSize(size, btn) {
+      cbSize = size;
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function cbUndo() {
+      if (cbHistory.length <= 1) return;
+      cbRedoStack.push(cbHistory.pop());
+      colorCtx.putImageData(cbHistory[cbHistory.length - 1], 0, 0);
+      updateCbHistoryButtons();
+      document.getElementById("coloringCheer").textContent = "↩ Undid last action.";
+    }
+    function cbRedo() {
+      if (!cbRedoStack.length) return;
+      const state = cbRedoStack.pop();
+      cbHistory.push(state);
+      colorCtx.putImageData(state, 0, 0);
+      updateCbHistoryButtons();
+      document.getElementById("coloringCheer").textContent = "↪ Redid last action.";
+    }
+    function cbZoom(delta) {
+      cbZoomLevel = Math.max(0.5, Math.min(3.0, Math.round((cbZoomLevel + delta) * 100) / 100));
+      document.getElementById("canvasStack").style.transform = `scale(${cbZoomLevel})`;
+      document.getElementById("coloringCheer").textContent = `🔍 Zoom: ${Math.round(cbZoomLevel * 100)}%`;
+    }
+    function cbFitScreen() {
+      cbZoomLevel = 1;
+      document.getElementById("canvasStack").style.transform = "scale(1)";
+      const wrap = document.getElementById("coloringStageWrap");
+      if (wrap) { wrap.scrollTop = 0; wrap.scrollLeft = 0; }
+      document.getElementById("coloringCheer").textContent = "⊡ Fit to screen (100%).";
+    }
+    function cbClear() {
+      pushCbHistory();
+      colorCtx.clearRect(0, 0, colorCanvas.width, colorCanvas.height);
+      colorCtx.fillStyle = "#ffffff";
+      colorCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+      document.getElementById("coloringCheer").textContent = "🧹 Canvas cleared! You can click Undo if needed.";
+    }
+    function cbResetAll() {
+      colorCtx.clearRect(0, 0, colorCanvas.width, colorCanvas.height);
+      colorCtx.fillStyle = "#ffffff";
+      colorCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+      cbHistory = [];
+      cbRedoStack = [];
+      pushCbHistory();
+      cbFitScreen();
+      document.getElementById("coloringCheer").textContent = "↺ Reset to blank coloring page!";
+    }
+    function confirmResetColoring() {
+      showModal("Reset Coloring Book?", "Are you sure you want to clear all your colors, undo history, and reset zoom?", cbResetAll);
+    }
+    function cbSave() {
+      try {
+        localStorage.setItem("mrRochaColoringSave", colorCanvas.toDataURL("image/png"));
+        document.getElementById("coloringCheer").textContent = "💾 Saved successfully!";
+        showModal("Progress Saved!", "Your Christmas coloring progress has been saved on this device.");
+      } catch (e) {
+        showModal("Save Notice", "Could not save to local storage in this browser.");
+      }
+    }
+    function cbDownload() {
+      const exp = document.createElement("canvas");
+      exp.width = colorCanvas.width; exp.height = colorCanvas.height;
+      const ectx = exp.getContext("2d");
+      ectx.fillStyle = "#ffffff";
+      ectx.fillRect(0, 0, exp.width, exp.height);
+      ectx.drawImage(colorCanvas, 0, 0);
+      ectx.globalCompositeOperation = "multiply";
+      ectx.drawImage(outlineCanvas, 0, 0);
+      const a = document.createElement("a");
+      a.download = "christmas-coloring.png";
+      a.href = exp.toDataURL("image/png");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      document.getElementById("coloringCheer").textContent = "⬇ Downloaded christmas-coloring.png!";
+    }
+    function cbFullscreen() {
+      const el = document.getElementById("coloringShell");
+      if (!document.fullscreenElement && !el.classList.contains("is-css-fullscreen")) {
+        if (el.requestFullscreen) {
+          el.requestFullscreen().catch(() => el.classList.add("is-css-fullscreen"));
+        } else {
+          el.classList.add("is-css-fullscreen");
+        }
+      } else {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => el.classList.remove("is-css-fullscreen"));
+        }
+        el.classList.remove("is-css-fullscreen");
+      }
+    }
+    function cbDownload() {
+      const exp = document.createElement("canvas");
+      exp.width = colorCanvas.width; exp.height = colorCanvas.height;
+      const ectx = exp.getContext("2d");
+      ectx.drawImage(colorCanvas, 0, 0);
+      ectx.globalCompositeOperation = "multiply";
+      ectx.drawImage(outlineCanvas, 0, 0);
+      const a = document.createElement("a");
+      a.download = "MrRocha-Christmas-Coloring.png";
+      a.href = exp.toDataURL("image/png");
+      a.click();
+    }
+    function cbFullscreen() {
+      const el = document.getElementById("coloringShell");
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    function checkActivity8() {
+      scores[8].earned = 1;
+      scores[8].checked = true;
+      document.getElementById("checkBtn8").disabled = true;
+      const fb = document.getElementById("fb8");
+      fb.className = "feedback-banner show fb-ok";
+      fb.textContent = "🎨 Wonderful artwork! Coloring activity marked complete!";
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       RESULTS DASHBOARD, CHARTS & 8 PERSONALIZED RECOMMENDATIONS
+       ===================================================================== */
+    function openResults() {
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const date = document.getElementById("studentDate").value || new Date().toISOString().slice(0, 10);
+      document.getElementById("resStudentMeta").textContent = `Student: ${name}  |  Date: ${date}`;
+
+      let totalEarned = 0, totalPossible = 0;
+      Object.values(scores).forEach(s => { totalEarned += s.earned; totalPossible += s.total; });
+      const pct = totalPossible ? Math.round((totalEarned / totalPossible) * 100) : 0;
+
+      document.getElementById("resScoreBig").textContent = `${pct}%`;
+      const grade =
+        pct >= 90 ? "⭐⭐⭐⭐⭐ A+ (Outstanding!)" :
+        pct >= 80 ? "⭐⭐⭐⭐ B+ (Great Job!)" :
+        pct >= 70 ? "⭐⭐⭐ C (Good Effort!)" :
+        pct >= 50 ? "⭐⭐ Keep Practicing!" :
+                    "⭐ Wonderful Start — Keep Going!";
+      document.getElementById("resGradeLine").textContent = `Grade: ${grade} (${totalEarned} / ${totalPossible} points)`;
+
+      document.getElementById("resChristmasMsg").textContent =
+        pct >= 80
+          ? "Merry Christmas! God bless you for your wonderful hard work and joyful spirit in Mr. Rocha’s English class!"
+          : "Merry Christmas! Every small step helps you learn and grow. May baby Jesus bless you and your family!";
+
+      renderHorizontalBars();
+      renderRecommendations();
+      goToSection(9);
+      renderResultsCharts();
+    }
+
+    function renderHorizontalBars() {
+      const colors = ["#e11d48", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899"];
+      const container = document.getElementById("horizontalBarsContainer");
+      container.innerHTML = "";
+      for (let i = 1; i <= 8; i++) {
+        const s = scores[i];
+        const pct = Math.round((s.earned / s.total) * 100);
+        const row = document.createElement("div");
+        row.className = "h-bar-row";
+        row.innerHTML = `
+          <div>Activity ${i} ${s.checked ? "✔" : "⏳"}</div>
+          <div class="h-bar-track">
+            <div class="h-bar-fill" style="width:${pct}%; background:${colors[i - 1]};"></div>
+          </div>
+          <div style="text-align:right;">${pct}%</div>
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    function renderRecommendations() {
+      const recs = [
+        scores[1].checked && scores[1].earned === 3
+          ? "1. Activity 1 (Video Writing): Excellent! You wrote 3 clear sentences about the video."
+          : "1. Activity 1 (Video Writing): Practice writing 3 full sentences with a subject and verb (e.g., 'The family prays at Christmas.').",
+        scores[2].checked && scores[2].earned === 3
+          ? "2. Activity 2 (Image Description): Wonderful storytelling! You described the Christmas picture clearly."
+          : "2. Activity 2 (Image Description): Try starting sentences with 'I see...' to describe people and objects in the picture.",
+        scores[3].earned >= 6
+          ? "3. Activity 3 (Conversation): Great job matching the brothers' Christmas conversation!"
+          : "3. Activity 3 (Conversation): Look closely at question words (What, When, Who) to match the best reply.",
+        scores[4].earned >= 6
+          ? "4. Activity 4 (Listening): Awesome listening and spelling skills on the Christmas sentences!"
+          : "4. Activity 4 (Listening): Replay the audio slowly and practice spelling words like 'Christmas', 'church', and 'presents'.",
+        scores[5].earned >= 24
+          ? "5. Activity 5 (Jigsaw Puzzle): Fantastic visual focus rebuilding the 32-piece Nativity puzzle!"
+          : "5. Activity 5 (Jigsaw Puzzle): Start with corner and bright star pieces first to solve the puzzle faster.",
+        scores[6].earned >= 3
+          ? "6. Activity 6 (Reading Story): Super reading comprehension on Tom’s Christmas story!"
+          : "6. Activity 6 (Reading Story): Re-read each paragraph of Tom’s story and underline key words like 'star' and 'church'.",
+        scores[7].earned >= 8
+          ? "7. Activity 7 (Sentence Scramble): Great mastery of English A1 word order!"
+          : "7. Activity 7 (Sentence Scramble): Remember the golden order: Person + Action + Details (e.g., 'We go to church.').",
+        scores[8].checked
+          ? "8. Activity 8 (Coloring Book): Beautiful Catholic Christmas creativity! God bless your joyful art!"
+          : "8. Activity 8 (Coloring Book): Visit Activity 8 to color the protected Christmas outline and download your PNG!"
+      ];
+      const container = document.getElementById("recommendationsContainer");
+      container.innerHTML = recs.map(r => `<div class="rec-card">${r}</div>`).join("");
+    }
+
+    function renderResultsCharts() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const labelColor = isDark ? "#f8fafc" : "#1f2937";
+
+      // 1. Colorful Bar Chart
+      const bc = document.getElementById("barChartCanvas");
+      const bctx = bc.getContext("2d");
+      bctx.clearRect(0, 0, bc.width, bc.height);
+      const colors = ["#e11d48", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899"];
+      const padL = 40, padB = 34, chartW = bc.width - 60, chartH = bc.height - 60;
+      const barW = chartW / 8 - 10;
+
+      for (let i = 1; i <= 8; i++) {
+        const pct = (scores[i].earned / scores[i].total) * 100;
+        const bh = (pct / 100) * chartH;
+        const x = padL + (i - 1) * (chartW / 8) + 5;
+        const y = 20 + (chartH - bh);
+
+        bctx.fillStyle = colors[i - 1];
+        bctx.fillRect(x, y, barW, Math.max(4, bh));
+
+        bctx.fillStyle = labelColor;
+        bctx.font = "bold 11px Nunito, Arial";
+        bctx.textAlign = "center";
+        bctx.fillText(`A${i}`, x + barW / 2, bc.height - 14);
+        bctx.fillText(`${Math.round(pct)}%`, x + barW / 2, y - 5);
+      }
+
+      // 2. Colorful Donut Chart (Correct vs Incorrect vs Unanswered)
+      const dc = document.getElementById("donutChartCanvas");
+      const dctx = dc.getContext("2d");
+      dctx.clearRect(0, 0, dc.width, dc.height);
+
+      let correct = 0, wrong = 0, unanswered = 0;
+      Object.values(scores).forEach(s => {
+        if (!s.checked) unanswered += s.total;
+        else { correct += s.earned; wrong += (s.total - s.earned); }
+      });
+      const total = Math.max(1, correct + wrong + unanswered);
+      const slices = [
+        { val: correct, color: "#16a34a", label: "Correct" },
+        { val: wrong, color: "#dc2626", label: "Incorrect" },
+        { val: unanswered, color: "#f59e0b", label: "Pending" }
+      ];
+
+      let startAngle = -Math.PI / 2;
+      const cx = dc.width / 2, cy = dc.height / 2 - 12, radius = 84;
+      slices.forEach(sl => {
+        if (sl.val <= 0) return;
+        const angle = (sl.val / total) * Math.PI * 2;
+        dctx.beginPath();
+        dctx.moveTo(cx, cy);
+        dctx.arc(cx, cy, radius, startAngle, startAngle + angle);
+        dctx.closePath();
+        dctx.fillStyle = sl.color;
+        dctx.fill();
+        startAngle += angle;
+      });
+      // Center hole
+      dctx.beginPath();
+      dctx.arc(cx, cy, 46, 0, Math.PI * 2);
+      dctx.fillStyle = isDark ? "#1e293b" : "#f3efe6";
+      dctx.fill();
+      dctx.fillStyle = labelColor;
+      dctx.font = "900 18px Nunito, Arial";
+      dctx.textAlign = "center";
+      dctx.fillText(`${Math.round((correct / total) * 100)}%`, cx, cy + 6);
+
+      // Legend
+      dctx.font = "bold 11px Nunito, Arial";
+      slices.forEach((sl, i) => {
+        const lx = 34 + i * 76;
+        dctx.fillStyle = sl.color;
+        dctx.fillRect(lx, dc.height - 22, 12, 12);
+        dctx.fillStyle = labelColor;
+        dctx.textAlign = "left";
+        dctx.fillText(`${sl.label}`, lx + 16, dc.height - 12);
+      });
+    }
+
+    /* =====================================================================
+       INITIALIZE ALL ACTIVITIES ON LOAD
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("studentDate").valueAsDate = new Date();
+      initActivity3();
+      initActivity4();
+      initActivity5();
+      initActivity6();
+      initActivity7();
+      initColoringBook();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
